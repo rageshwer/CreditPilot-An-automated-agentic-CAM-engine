@@ -17,8 +17,8 @@ from parsing_helper import converter,convert_to_df_md
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 pdf_path = PROJECT_ROOT / "data" / "bs.pdf"
-csv_path = PROJECT_ROOT / "data" / "parsed_dataframes" / "bs.csv"
-md_path = PROJECT_ROOT / "data" / "parsed_md" / "bs.md"
+csv_path = PROJECT_ROOT / "artifacts" / "parsed_dataframes" / "bs.csv"
+md_path = PROJECT_ROOT / "artifacts" / "parsed_md" / "bs.md"
 #=================================================================================================================================
 # Loading, converting and saving the csv and md
 #=================================================================================================================================

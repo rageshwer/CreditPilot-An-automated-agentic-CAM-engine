@@ -14,8 +14,8 @@ from parsing_helper import converter,convert_to_df_md
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 pdf_path = PROJECT_ROOT / "data" / "pl.pdf"
-csv_path = PROJECT_ROOT / "data" / "parsed_dataframes" / "pl.csv"
-md_path = PROJECT_ROOT / "data" / "parsed_md" / "pl.md"
+csv_path = PROJECT_ROOT / "artifacts" / "parsed_dataframes" / "pl.csv"
+md_path = PROJECT_ROOT / "artifacts" / "parsed_md" / "pl.md"
 #=================================================================================================================================
 # Loading, converting and saving the PL statement table and markdown
 #=================================================================================================================================
