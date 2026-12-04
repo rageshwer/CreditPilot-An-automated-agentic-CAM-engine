@@ -1,30 +1,34 @@
 """
-This script takes input the cash flow pdf and produces 2 artifacts : csv of cash flow and full file .md for LLM to find the 
-context like currency and unit in another script.
+This script takes input the financial statement PDFs (balance sheet, cash flow, and profit and loss)
+and produces CSV and full .md artifacts for each statement.
 """
 #=================================================================================================================================
 # Importing libraries
 #=================================================================================================================================
 from pathlib import Path
-from parsing_helper import converter,convert_to_df_md
+from parsing_helper import convert_to_df_md
 
 #=================================================================================================================================
 # Setting up paths
 #=================================================================================================================================
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-pdf_path = PROJECT_ROOT / "data" / "cf.pdf"
-csv_path = PROJECT_ROOT / "artifacts" / "parsed_dataframes" / "cf.csv"
-md_path = PROJECT_ROOT / "artifacts" / "parsed_md" / "cf.md"
-#=================================================================================================================================
-# Loading, converting and saving the CF statement table and markdown
-#=================================================================================================================================
-df,markdown = convert_to_df_md(pdf_path)
+statements = ["bs", "cf", "pl"]
 
-# Saving csv and markdown
-try:
-    df.to_csv(csv_path)
-except:
-    print("DF not generated!")
+for name in statements:
+    pdf_path = PROJECT_ROOT / "data" / f"{name}.pdf"
+    csv_path = PROJECT_ROOT / "artifacts" / "parsed_dataframes" / f"{name}.csv"
+    md_path = PROJECT_ROOT / "artifacts" / "parsed_md" / f"{name}.md"
 
-Path(md_path).write_text(markdown,encoding='utf-8')
+#=================================================================================================================================
+# Loading, converting and saving the csv and md
+#=================================================================================================================================
+    df,markdown = convert_to_df_md(pdf_path)
+
+    # Saving into specified paths:
+    try:
+        df.to_csv(csv_path)
+    except:
+        print("DF not generated!")
+
+    Path(md_path).write_text(markdown,encoding='utf-8')
