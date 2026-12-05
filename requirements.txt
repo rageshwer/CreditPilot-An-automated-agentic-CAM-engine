@@ -1,2 +1,5 @@
-# Parsing
-docling
+paddlepaddle
+paddleocr
+pandas
+beautifulsoup4
+pymupdf

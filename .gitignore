@@ -1,4 +1,5 @@
 .venv/
+.cam/
 .env
 __pycache__
 extras/
