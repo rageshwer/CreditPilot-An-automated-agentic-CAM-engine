@@ -1,5 +1,6 @@
-paddlepaddle
+paddlepaddle==3.2.2
 paddleocr
+paddleocr[all]
 pandas
 beautifulsoup4
 pymupdf
