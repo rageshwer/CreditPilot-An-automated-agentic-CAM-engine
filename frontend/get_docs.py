@@ -1,3 +1,7 @@
+"""
+This script provides a Streamlit interface for uploading three types of financial statement PDFs: Balance Sheet, Cash Flow Statement, 
+and Profit and Loss Statement. Each uploaded PDF is saved to a specified directory on the server.
+"""
 import streamlit as st
 from pathlib import Path
 

@@ -9,16 +9,8 @@ as well as stress conditions.
 ### Parsing (parsing/ dir)
     I take input the pdfs of BS, CF and PL statements and convert them into csv table that docling found and .md for 
     the LLM to find me the unit and currency of the statement. These 2 are stored inside artifacts/parsed df and md.
-### Normalization (normalization/ dir)
-    Here I normalize the period columns of the dfs into the currency and units found by llm via md and store into 
-    artifacts/normalized_df. Because only the period columns hold the figures, rest are contents.
-### Etraction (extraction/ dir)
-    Here I use LLM and regex to find the figures in the normalized df and put into predefined SQL schema. Like find 
-    the row in df that holds current liabilities and put into sql table row current_liabilities. This way, whatever 
-    format and naming convention statement is uploaded, the sql table is universally named for validation and ratio
-    calculation.
-### Validation (validation/ dir)
-    In here, I take the sql table, validate via some checks and more required ratios are then calculated deterministically.
-    The validation is done in a way that proves the numbers entered in the db are exact and matches with formula checks.
-    NOTE : The EPS(per share) row in PL need to be scaled back. So, I will store the PL multiplier and scale back the EPS.
-    I know i am doing a simple step in complex way, but this keeps the normalizing script modular and simple.
+### Extraction (extraction/ dir)
+    In here the markdowns and tables (csv) are given to LLM to find the statement context (currency, scale and periods)
+    and financial statements fields to be returned as structured output using pydantic schema.
+    The LLM extracts these outputs by copying raw values given to it in the .md allowing 0 LLM numerical hallucination.
+    On top of that these values are then shown to a human to rectify any mistake done by LLM and proceed to next step.
