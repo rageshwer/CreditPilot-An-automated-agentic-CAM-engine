@@ -4,3 +4,5 @@ paddleocr[all]
 pandas
 beautifulsoup4
 pymupdf
+
+streamlit
