@@ -28,4 +28,4 @@ bs_mkd = (ROOT/'artifacts/parsed_md/bs.md').read_text()
 
 llm_bs_extraction = call_llm(bs_mkd, bs_sys_prompt, StatementContext)
 
-print(llm_bs_extraction.model_dump_json(indent=4))
+print(llm_bs_extraction.model_dump_json(indent=4)) 
