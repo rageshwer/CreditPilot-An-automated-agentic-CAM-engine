@@ -46,13 +46,14 @@ def make_strict_json_schema(schema: dict) -> dict:
 def call_llm(mkd, sys_prompt, schema):
     '''
     This method shuffles the above 3 model names and then goes in a loop trying each model and returning the 
-    required output. If all models hit rate limit, it raises RateLimiter Error.
+    required output. Report the reason each model failed if all attempts fail.
     '''
     models = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b']
     models_try = random.sample(models, len(models))
     strict_schema = make_strict_json_schema(schema.model_json_schema())
     schema_name = schema.__name__.lower()
 
+    failures = []
     for model in models_try:
         try:
             print(f'Trying model {model}..')
@@ -70,24 +71,32 @@ def call_llm(mkd, sys_prompt, schema):
                         'schema': strict_schema,
                     },
                 },
+                max_completion_tokens=8192,
+                temperature=0,
             )
             raw_json = response.choices[0].message.content
             return schema.model_validate_json(raw_json)
 
         except RateLimitError:
+            failures.append(f"{model} rate limited")
             print(f'Rate limit hit on model {model}. Trying next..')
 
         except BadRequestError as e:
             body = getattr(e, 'body', None) or {}
-            err = body.get('error', {}) if isinstance(body, dict) else {}
+            err = body.get('error', body) if isinstance(body, dict) else {}
+            if not isinstance(err, dict):
+                raise
             if err.get('code') == 'json_validate_failed':
+                detail = str(err.get('message') or 'No validation detail returned')[:600]
+                failures.append(f"{model} json_validate_failed ({detail})")
                 print(f'JSON validation failed on model {model}. Trying next..')
             else:
                 raise
         except APIError as e:
             if getattr(e, 'status_code', None) and e.status_code >= 500:
+                failures.append(f"{model} HTTP {e.status_code}")
                 print(f'Server error ({e.status_code}) on model {model}. Trying next..')
             else:
                 raise
 
-    raise RuntimeError("All models' limit exhausted for the day.")
+    raise RuntimeError("All extraction attempts failed.\n" + "\n".join(failures))

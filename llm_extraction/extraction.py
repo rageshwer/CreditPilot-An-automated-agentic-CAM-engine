@@ -11,21 +11,34 @@ items across different reporting periods.
 # Importing Libraries
 #===============================================================================================================================
 from pathlib import Path
-from bs_schema import StatementContext
+from bs_schema import BsStatementContext
+from sys_prompts import bs_sys_prompt
 from llm_setup import call_llm
 
 #===============================================================================================================================
 # Setting up Paths
 #===============================================================================================================================
 ROOT = Path(__file__).resolve().parent.parent
+output_dir = ROOT / "artifacts" / "extracted_json"
+output_dir.mkdir(parents=True, exist_ok=True)
 
 #===============================================================================================================================
 # Balance Sheet Extraction Function
 #===============================================================================================================================
-bs_sys_prompt = '''You are a precise financial and tabular document parser.'''
-
 bs_mkd = (ROOT/'artifacts/parsed_md/bs.md').read_text()
 
-llm_bs_extraction = call_llm(bs_mkd, bs_sys_prompt, StatementContext)
+llm_bs_extraction = call_llm(bs_mkd, bs_sys_prompt, BsStatementContext)
 
-print(llm_bs_extraction.model_dump_json(indent=4)) 
+(output_dir / "bs.json").write_text(
+    llm_bs_extraction.model_dump_json(indent=4),
+    encoding="utf-8"
+)
+print("Balance Sheet data extracted and stored in artifacts/extracted_json/bs.json")
+
+#===============================================================================================================================
+# Profit and Loss Statement Extraction Function
+#===============================================================================================================================
+
+#===============================================================================================================================
+# Cash Flow Statement Extraction Function
+#===============================================================================================================================
