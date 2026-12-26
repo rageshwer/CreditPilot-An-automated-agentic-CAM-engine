@@ -1,5 +1,4 @@
 """Raw balance sheet extraction for CreditPilot (Pydantic Schema).
-
 Only capture reported values. Review and normalize before calculating ratios.
 The strict schema adapter in llm_setup requires every key, allowing JSON null.
 """
