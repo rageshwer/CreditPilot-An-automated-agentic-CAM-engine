@@ -30,6 +30,10 @@ def make_strict_json_schema(schema: dict) -> dict:
     
     if isinstance(schema, dict):
         if "properties" in schema and isinstance(schema["properties"], dict):
+            # Review metadata is local and is not a supported strict JSON Schema keyword.
+            for prop in schema["properties"].values():
+                if isinstance(prop, dict):
+                    prop.pop("parent", None)
             schema["additionalProperties"] = False
             schema["required"] = list(schema["properties"].keys())
         elif schema.get("type") == "object":

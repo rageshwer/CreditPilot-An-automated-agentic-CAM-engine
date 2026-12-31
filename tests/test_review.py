@@ -35,7 +35,7 @@ def fixture(root, kind, *columns):
 class ReviewTests(unittest.TestCase):
     def test_fields(self):
         for kind, sections in SECTIONS.items():
-            keys = [k for g in sections for k in g.keys + [key for key, _ in g.totals]]
+            keys = [k for g in sections for k in g.keys + tuple(key for key, _ in g.totals)]
             self.assertEqual(len(set(keys)), len(keys))
             self.assertEqual(set(SCHEMAS[kind][1].model_fields) - set(keys), {'period_label', 'additional_lines'})
 

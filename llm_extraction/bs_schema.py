@@ -3,7 +3,7 @@ Only capture reported values. Review and normalize before calculating ratios.
 The strict schema adapter in llm_setup requires every key, allowing JSON null.
 """
 
-from typing import Literal
+from typing import ClassVar, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -26,34 +26,49 @@ class BalanceSheetPeriodRaw(BaseModel):
     """
 
     model_config = ConfigDict(extra="forbid", strict=True)
+    # New monetary inputs declare their parent on Field, like the examples below.
+    # These manual fallback rows belong to review only, outside the LLM contract.
+    review_only: ClassVar[dict[str, str]] = {
+        "other_equity": "equity",
+    }
+
     period_label: str = Field(description="Exact date column header, including opening dates.")
 
     # Equity and owners' funds
     share_capital: str | None = Field(
+        json_schema_extra={"parent": "equity"},
         default=None, description="Reported share capital, including equity share capital if that is the only class shown."
     )
     preference_share_capital: str | None = Field(
+        json_schema_extra={"parent": "equity"},
         default=None, description="Separately disclosed preference capital classified as equity."
     )
     reserves_and_surplus: str | None = Field(
+        json_schema_extra={"parent": "equity"},
         default=None, description="Reserves and surplus or other equity. Exclude total equity."
     )
     share_application_money: str | None = Field(
+        json_schema_extra={"parent": "equity"},
         default=None, description="Share application money pending allotment."
     )
     proprietors_capital: str | None = Field(
+        json_schema_extra={"parent": "equity"},
         default=None, description="Proprietor's capital or closing capital account."
     )
     partners_capital: str | None = Field(
+        json_schema_extra={"parent": "equity"},
         default=None, description="Combined partners' or LLP members' capital as printed."
     )
     partners_current_accounts: str | None = Field(
+        json_schema_extra={"parent": "equity"},
         default=None, description="Reported aggregate partners' current accounts."
     )
     drawings: str | None = Field(
+        json_schema_extra={"parent": "equity"},
         default=None, description="Separate drawings row, preserving its printed sign."
     )
     non_controlling_interest: str | None = Field(
+        json_schema_extra={"parent": "equity"},
         default=None, description="Minority interest or non-controlling interests."
     )
     total_equity: str | None = Field(
@@ -62,24 +77,31 @@ class BalanceSheetPeriodRaw(BaseModel):
 
     # Non-current liabilities
     long_term_borrowings: str | None = Field(
+        json_schema_extra={"parent": "non_current_liabilities"},
         default=None, description="Total long-term or non-current borrowings."
     )
     non_current_lease_liabilities: str | None = Field(
+        json_schema_extra={"parent": "non_current_liabilities"},
         default=None, description="Non current lease liabilities."
     )
     non_current_trade_payables: str | None = Field(
+        json_schema_extra={"parent": "non_current_liabilities"},
         default=None, description="Non current trade payables."
     )
     other_non_current_financial_liabilities: str | None = Field(
+        json_schema_extra={"parent": "non_current_liabilities"},
         default=None, description="Other non current financial liabilities."
     )
     long_term_provisions: str | None = Field(
+        json_schema_extra={"parent": "non_current_liabilities"},
         default=None, description="Long term provisions."
     )
     deferred_tax_liabilities: str | None = Field(
+        json_schema_extra={"parent": "non_current_liabilities"},
         default=None, description="Deferred tax liability, including net if classified here."
     )
     other_non_current_liabilities: str | None = Field(
+        json_schema_extra={"parent": "non_current_liabilities"},
         default=None, description="Only the reported other non-current liabilities row."
     )
     total_non_current_liabilities: str | None = Field(
@@ -88,33 +110,43 @@ class BalanceSheetPeriodRaw(BaseModel):
 
     # Current liabilities
     short_term_borrowings: str | None = Field(
+        json_schema_extra={"parent": "current_liabilities"},
         default=None, description="Current borrowings or short-term loans as reported."
     )
     current_maturities_of_long_term_debt: str | None = Field(
+        json_schema_extra={"parent": "current_liabilities"},
         default=None, description="Current portion of long-term borrowings, if separately reported."
     )
     current_lease_liabilities: str | None = Field(
+        json_schema_extra={"parent": "current_liabilities"},
         default=None, description="Current lease liabilities."
     )
     trade_payables: str | None = Field(
+        json_schema_extra={"parent": "current_liabilities"},
         default=None, description="Current trade payables or sundry creditors, aggregate only."
     )
     msme_trade_payables: str | None = Field(
+        json_schema_extra={"parent": "current_liabilities"},
         default=None, description="Current dues to micro and small enterprises."
     )
     other_trade_payables: str | None = Field(
+        json_schema_extra={"parent": "current_liabilities"},
         default=None, description="Current trade dues to creditors other than micro and small enterprises."
     )
     other_current_financial_liabilities: str | None = Field(
+        json_schema_extra={"parent": "current_liabilities"},
         default=None, description="Other current financial liabilities."
     )
     short_term_provisions: str | None = Field(
+        json_schema_extra={"parent": "current_liabilities"},
         default=None, description="Current provisions."
     )
     current_tax_liabilities: str | None = Field(
+        json_schema_extra={"parent": "current_liabilities"},
         default=None, description="Current tax liabilities."
     )
     other_current_liabilities: str | None = Field(
+        json_schema_extra={"parent": "current_liabilities"},
         default=None, description="Only the reported other current liabilities row."
     )
     total_current_liabilities: str | None = Field(
@@ -129,65 +161,84 @@ class BalanceSheetPeriodRaw(BaseModel):
 
     # Borrowing details may overlap the amounts above. Never sum them blindly.
     secured_loans: str | None = Field(
+        json_schema_extra={"parent": "borrowing_disclosures"},
         default=None, description="Secured loans without maturity classification."
     )
     unsecured_loans: str | None = Field(
+        json_schema_extra={"parent": "borrowing_disclosures"},
         default=None, description="Unsecured loans without maturity classification."
     )
     loans_from_related_parties: str | None = Field(
+        json_schema_extra={"parent": "borrowing_disclosures"},
         default=None, description="Loans received from promoters, directors, partners or related parties."
     )
     cash_credit: str | None = Field(
+        json_schema_extra={"parent": "borrowing_disclosures"},
         default=None, description="Outstanding cash credit balance."
     )
     bank_overdraft: str | None = Field(
+        json_schema_extra={"parent": "borrowing_disclosures"},
         default=None, description="Outstanding bank overdraft."
     )
 
     # Non-current assets
     property_plant_equipment: str | None = Field(
+        json_schema_extra={"parent": "fixed_assets"},
         default=None, description="Property, plant and equipment or tangible fixed assets."
     )
     total_fixed_assets: str | None = Field(
         default=None, description="Combined fixed assets total when separately printed."
     )
     capital_wip: str | None = Field(
+        json_schema_extra={"parent": "fixed_assets"},
         default=None, description="Capital work in progress."
     )
     right_of_use_assets: str | None = Field(
+        json_schema_extra={"parent": "fixed_assets"},
         default=None, description="Right of use assets."
     )
     investment_property: str | None = Field(
+        json_schema_extra={"parent": "non_current_assets"},
         default=None, description="Investment property."
     )
     goodwill: str | None = Field(
+        json_schema_extra={"parent": "fixed_assets"},
         default=None, description="Separately reported goodwill."
     )
     intangible_assets: str | None = Field(
+        json_schema_extra={"parent": "fixed_assets"},
         default=None, description="Reported intangible assets or other intangible assets. Never subtract goodwill."
     )
     intangible_assets_under_development: str | None = Field(
+        json_schema_extra={"parent": "fixed_assets"},
         default=None, description="Intangible assets under development."
     )
     non_current_investments: str | None = Field(
+        json_schema_extra={"parent": "non_current_assets"},
         default=None, description="Non current investments."
     )
     non_current_trade_receivables: str | None = Field(
+        json_schema_extra={"parent": "non_current_assets"},
         default=None, description="Non current trade receivables."
     )
     long_term_loans_and_advances: str | None = Field(
+        json_schema_extra={"parent": "non_current_assets"},
         default=None, description="Non-current loans or long-term loans and advances."
     )
     other_non_current_financial_assets: str | None = Field(
+        json_schema_extra={"parent": "non_current_assets"},
         default=None, description="Other non current financial assets."
     )
     deferred_tax_assets: str | None = Field(
+        json_schema_extra={"parent": "non_current_assets"},
         default=None, description="Deferred tax asset, including net if classified here."
     )
     non_current_tax_assets: str | None = Field(
+        json_schema_extra={"parent": "non_current_assets"},
         default=None, description="Non current tax assets."
     )
     other_non_current_assets: str | None = Field(
+        json_schema_extra={"parent": "non_current_assets"},
         default=None, description="Only the reported other non-current assets row."
     )
     total_non_current_assets: str | None = Field(
@@ -196,36 +247,47 @@ class BalanceSheetPeriodRaw(BaseModel):
 
     # Current assets
     inventories: str | None = Field(
+        json_schema_extra={"parent": "current_assets"},
         default=None, description="Inventories, stock in trade or closing stock."
     )
     current_investments: str | None = Field(
+        json_schema_extra={"parent": "current_assets"},
         default=None, description="Current investments."
     )
     trade_receivables: str | None = Field(
+        json_schema_extra={"parent": "current_assets"},
         default=None, description="Current trade receivables or sundry debtors."
     )
     cash_and_cash_equivalents: str | None = Field(
+        json_schema_extra={"parent": "current_assets"},
         default=None, description="Reported cash and cash equivalents only."
     )
     cash_in_hand: str | None = Field(
+        json_schema_extra={"parent": "current_assets"},
         default=None, description="Cash in hand."
     )
     bank_balances: str | None = Field(
+        json_schema_extra={"parent": "current_assets"},
         default=None, description="Standalone balances with banks or combined cash and bank balances."
     )
     other_bank_balances: str | None = Field(
+        json_schema_extra={"parent": "current_assets"},
         default=None, description="Bank balances explicitly classified outside cash equivalents."
     )
     short_term_loans_and_advances: str | None = Field(
+        json_schema_extra={"parent": "current_assets"},
         default=None, description="Current loans or short-term loans and advances."
     )
     other_current_financial_assets: str | None = Field(
+        json_schema_extra={"parent": "current_assets"},
         default=None, description="Other current financial assets."
     )
     current_tax_assets: str | None = Field(
+        json_schema_extra={"parent": "current_assets"},
         default=None, description="Current tax assets."
     )
     other_current_assets: str | None = Field(
+        json_schema_extra={"parent": "current_assets"},
         default=None, description="Only the reported other current assets row."
     )
     total_current_assets: str | None = Field(

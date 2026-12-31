@@ -27,7 +27,7 @@ output_dir.mkdir(parents=True, exist_ok=True)
 #===============================================================================================================================
 # Balance Sheet Extraction Function
 #===============================================================================================================================
-'''
+
 bs_mkd = (ROOT/'artifacts/parsed_md/bs.md').read_text()
 
 llm_bs_extraction = call_llm(bs_mkd, bs_sys_prompt, BsStatementContext)
@@ -37,11 +37,11 @@ llm_bs_extraction = call_llm(bs_mkd, bs_sys_prompt, BsStatementContext)
     encoding="utf-8"
 )
 print("Balance Sheet data extracted and stored in artifacts/extracted_json/bs.json")
-'''
+
 #===============================================================================================================================
 # Profit and Loss Statement Extraction Function
 #===============================================================================================================================
-'''
+
 pl_mkd = (ROOT/'artifacts/parsed_md/pl.md').read_text()
 
 llm_pl_extraction = call_llm(pl_mkd, pl_sys_prompt, PlStatementContext)
@@ -51,7 +51,7 @@ llm_pl_extraction = call_llm(pl_mkd, pl_sys_prompt, PlStatementContext)
     encoding="utf-8"
 )
 print("PL Statement data extracted and stored in artifacts/extracted_json/pl.json")
-'''
+
 #===============================================================================================================================
 # Cash Flow Statement Extraction Function
 #===============================================================================================================================

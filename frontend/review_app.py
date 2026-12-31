@@ -132,7 +132,7 @@ def entry_grid(kind, raw, token, headings):
         for heading, result, blocked in zip(headings, evaluated, invalid_keys):
             data[heading] = []
             for key, formula in section.totals:
-                terms = formula.replace('*', section.fields).split()
+                terms = formula.split()
                 if any(term.lstrip('-') in blocked for term in terms):
                     blocked.add(key)
                     data[heading].append('🔴 Invalid component')
