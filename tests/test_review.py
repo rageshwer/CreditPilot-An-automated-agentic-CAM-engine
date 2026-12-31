@@ -2,13 +2,13 @@
 from datetime import date
 from decimal import Decimal
 import json
+from tests.support import review_page
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from streamlit.testing.v1 import AppTest
-from frontend.review_io import amount, load_raw, parse_date, ReviewPeriod, save
-from frontend.review_rules import SECTIONS, SCHEMAS, evaluate
+from backend.review_io import amount, load_raw, parse_date, ReviewPeriod, save
+from backend.review_rules import SECTIONS, SCHEMAS, evaluate
 
 GOOD = {
     'bs': dict(share_capital='100', reserves_and_surplus='20', other_non_current_liabilities='10',
@@ -25,11 +25,11 @@ EXPECTED = {'bs': ('total_assets', 13000000), 'pl': ('profit_after_tax', 6750000
 
 
 def fixture(root, kind, *columns):
-    path = root / 'artifacts/extracted_json' / f'{kind}.json'
+    path = root / 'extracted_json' / f'{kind}.json'
     path.parent.mkdir(parents=True, exist_ok=True)
     periods = [dict(period_label=f'As at 31.03.{2017-i}', **col) for i, col in enumerate(columns)]
     path.write_text(json.dumps(dict(entity_name='Demo', currency='INR', unit='LAKHS', periods=periods)))
-    return root / 'artifacts/verified_json' / f'{kind}.json'
+    return root / 'verified_json' / f'{kind}.json'
 
 
 class ReviewTests(unittest.TestCase):
@@ -80,14 +80,13 @@ class ReviewTests(unittest.TestCase):
         for kind, good in GOOD.items():
             with self.subTest(kind=kind), TemporaryDirectory() as directory:
                 root = Path(directory)
-                script = f"from frontend.review_app import render, Path\nrender('{kind}', Path({directory!r}))"
                 out = fixture(root, kind, good, good | BAD[kind])
-                app = AppTest.from_string(script).run(timeout=20)
+                app = review_page(root, kind)
                 self.assertFalse(app.exception)
                 self.assertTrue(app.button[0].disabled)
                 self.assertFalse(out.exists())
                 fixture(root, kind, good)
-                app = AppTest.from_string(script).run(timeout=20)
+                app = review_page(root, kind)
                 self.assertFalse(app.exception)
                 self.assertFalse(app.button[0].disabled, app.error)
                 app.button[0].click().run()
@@ -125,8 +124,7 @@ class ReviewTests(unittest.TestCase):
             with self.subTest(kind=kind), TemporaryDirectory() as directory:
                 root = Path(directory)
                 fixture(root, kind, GOOD[kind] | {field: original}, GOOD[kind])
-                script = f"from frontend.review_app import render, Path\nrender('{kind}', Path({directory!r}))"
-                app = AppTest.from_string(script).run(timeout=20)
+                app = review_page(root, kind)
                 self.assertFalse(app.exception)
                 cell = next(x for x in app.text_input if x.key.endswith('_0_' + field))
                 self.assertEqual(cell.value, original)

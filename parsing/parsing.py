@@ -1,26 +1,21 @@
-"""
-This script takes input the financial statement PDFs (balance sheet, cash flow, and profit and loss)
-and produces CSV and full .md artifacts for each statement.
-"""
-#=================================================================================================================================
-# Importing libraries
-#=================================================================================================================================
+"""Convert a set of statements to Markdown, either from the API or the CLI."""
 from pathlib import Path
-from parsing_helper import convert_to_md
 
-#=================================================================================================================================
-# Setting up paths
-#=================================================================================================================================
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-statements = ["bs", "cf", "pl"]
+def parse_documents(data: Path, artifacts: Path):
+    if __package__:
+        from .parsing_helper import convert_to_md
+    else:
+        from parsing_helper import convert_to_md
+    target = artifacts / 'parsed_md'
+    target.mkdir(parents=True, exist_ok=True)
+    for kind in ('bs', 'pl', 'cf'):
+        text = convert_to_md(data / f'{kind}.pdf')
+        if not text.strip():
+            raise ValueError(f'No readable content in {kind}')
+        (target / f'{kind}.md').write_text(text, encoding='utf-8')
 
-for name in statements:
-    pdf_path = PROJECT_ROOT / "data" / f"{name}.pdf"
-    md_path = PROJECT_ROOT / "artifacts" / "parsed_md" / f"{name}.md"
 
-#=================================================================================================================================
-# Loading, converting and saving the csv and md
-#=================================================================================================================================
-    markdown = convert_to_md(pdf_path)
-    Path(md_path).write_text(markdown,encoding='utf-8')
+if __name__ == '__main__':
+    root = Path(__file__).resolve().parents[1]
+    parse_documents(root / 'data', root / 'artifacts')

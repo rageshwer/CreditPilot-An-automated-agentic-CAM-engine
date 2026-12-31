@@ -4,11 +4,11 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 import json
+from tests.support import review_page
 
 from pydantic import Field, create_model
-from streamlit.testing.v1 import AppTest
 
-from frontend.review_rules import SCHEMAS, SECTIONS, build_sections
+from backend.review_rules import SCHEMAS, SECTIONS, build_sections
 
 
 class ExtensionTests(TestCase):
@@ -36,14 +36,13 @@ class ExtensionTests(TestCase):
                                         sample_charge=(str | None, Field(None, json_schema_extra={'parent': parent})))
                 statement = create_model('ExtendedStatement', __base__=context, periods=(list[extended], ...))
                 root = Path(directory)
-                source = root / 'artifacts/extracted_json' / f'{kind}.json'
+                source = root / 'extracted_json' / f'{kind}.json'
                 source.parent.mkdir(parents=True)
                 period = dict(amounts, period_label='31.03.2025', sample_charge='4.00')
                 source.write_text(json.dumps(dict(entity_name='Demo', currency='INR', unit='LAKHS', periods=[period])))
-                script = f"from frontend.review_app import render, Path\nrender('{kind}', Path({directory!r}))"
                 with patch.dict(SCHEMAS, {kind: (statement, extended)}), \
                      patch.dict(SECTIONS, {kind: build_sections(kind, extended)}):
-                    app = AppTest.from_string(script).run(timeout=20)
+                    app = review_page(root, kind)
                     self.assertFalse(app.exception)
                     cell = next(x for x in app.text_input if x.key.endswith('_sample_charge'))
                     self.assertEqual(cell.value, '4.00')
@@ -55,7 +54,7 @@ class ExtensionTests(TestCase):
                     self.assertFalse(app.button[0].disabled, app.error)
                     app.button[0].click().run()
                     self.assertFalse(app.exception)
-                out = root / 'artifacts/verified_json' / f'{kind}.json'
+                out = root / 'verified_json' / f'{kind}.json'
                 row = json.loads(out.read_bytes())['periods'][0]
                 for key, value in dict(expected, sample_charge=5).items():
                     self.assertEqual(row[key], value * 100_000)

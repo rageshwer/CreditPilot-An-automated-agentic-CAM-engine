@@ -6,3 +6,5 @@ extras/
 
 # Streamlit agent skills`
 .agents/
+/data/*/
+/artifacts/applications/

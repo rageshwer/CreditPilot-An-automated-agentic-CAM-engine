@@ -1,66 +1,44 @@
-"""
-This script executes the extraction of structured data from a all financial statements' markdown files
-using a language model (LLM). It defines the input and output formats, invokes the LLM for extraction, 
-and returns the structured data in a Pydantic model format. 
-The extraction process involves reading the Balance Sheet markdown, sending it to the LLM for parsing, 
-and receiving structured data that captures the `raw string values` for various financial statement line 
-items across different reporting periods.
-"""
-
-#===============================================================================================================================
-# Importing Libraries
-#===============================================================================================================================
+"""Extract a single statement and publish the JSON only after a successful model call."""
 from pathlib import Path
-from bs_schema import BsStatementContext
-from pl_schema import PlStatementContext
-from cf_schema import CfStatementContext
-from sys_prompts import bs_sys_prompt,pl_sys_prompt,cf_sys_prompt
-from llm_setup import call_llm
+import sys
+from tempfile import NamedTemporaryFile
 
-#===============================================================================================================================
-# Setting up Paths
-#===============================================================================================================================
-ROOT = Path(__file__).resolve().parent.parent
-output_dir = ROOT / "artifacts" / "extracted_json"
-output_dir.mkdir(parents=True, exist_ok=True)
 
-#===============================================================================================================================
-# Balance Sheet Extraction Function
-#===============================================================================================================================
+def extract_statement(artifacts: Path, kind: str):
+    from llm_extraction.bs_schema import BsStatementContext
+    from llm_extraction.pl_schema import PlStatementContext
+    from llm_extraction.cf_schema import CfStatementContext
+    from llm_extraction.sys_prompts import bs_sys_prompt, pl_sys_prompt, cf_sys_prompt
+    from llm_extraction.llm_setup import call_llm
 
-bs_mkd = (ROOT/'artifacts/parsed_md/bs.md').read_text()
+    prompt, model = {
+        'bs': (bs_sys_prompt, BsStatementContext),
+        'pl': (pl_sys_prompt, PlStatementContext),
+        'cf': (cf_sys_prompt, CfStatementContext),
+    }[kind]
+    markdown = (artifacts / 'parsed_md' / f'{kind}.md').read_text(encoding='utf-8')
+    result = call_llm(markdown, prompt, model)
+    target = artifacts / 'extracted_json'
+    target.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=target, delete=False) as file:
+        file.write(result.model_dump_json(indent=4).encode())
+    Path(file.name).replace(target / f'{kind}.json')
 
-llm_bs_extraction = call_llm(bs_mkd, bs_sys_prompt, BsStatementContext)
 
-(output_dir / "bs.json").write_text(
-    llm_bs_extraction.model_dump_json(indent=4),
-    encoding="utf-8"
-)
-print("Balance Sheet data extracted and stored in artifacts/extracted_json/bs.json")
+def extract_documents(artifacts: Path):
+    """Explicit batch mode for callers outside the web workflow."""
+    for kind in ('bs', 'pl', 'cf'):
+        extract_statement(artifacts, kind)
 
-#===============================================================================================================================
-# Profit and Loss Statement Extraction Function
-#===============================================================================================================================
 
-pl_mkd = (ROOT/'artifacts/parsed_md/pl.md').read_text()
-
-llm_pl_extraction = call_llm(pl_mkd, pl_sys_prompt, PlStatementContext)
-
-(output_dir / "pl.json").write_text(
-    llm_pl_extraction.model_dump_json(indent=4),
-    encoding="utf-8"
-)
-print("PL Statement data extracted and stored in artifacts/extracted_json/pl.json")
-
-#===============================================================================================================================
-# Cash Flow Statement Extraction Function
-#===============================================================================================================================
-cf_mkd = (ROOT/'artifacts/parsed_md/cf.md').read_text()
-
-llm_cf_extraction = call_llm(cf_mkd, cf_sys_prompt, CfStatementContext)
-
-(output_dir / "cf.json").write_text(
-    llm_cf_extraction.model_dump_json(indent=4),
-    encoding="utf-8"
-)
-print("CF Statement data extracted and stored in artifacts/extracted_json/cf.json")
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('kind', choices=['bs', 'pl', 'cf', 'all'])
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root))
+    if args.kind == 'all':
+        extract_documents(root / 'artifacts')
+    else:
+        extract_statement(root / 'artifacts', args.kind)

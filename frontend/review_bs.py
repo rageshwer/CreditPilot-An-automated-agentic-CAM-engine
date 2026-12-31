@@ -1,10 +1,5 @@
-"""Run with streamlit run frontend/review_bs.py from the repository root."""
+"""Compatibility entry point. Open the shared application, including its upload workflow."""
 from pathlib import Path
-import sys
+import runpy
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-
-from frontend.review_app import render
-
-render('bs', ROOT)
+runpy.run_path(str(Path(__file__).with_name('app.py')), run_name='__main__')

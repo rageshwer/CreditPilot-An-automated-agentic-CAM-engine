@@ -8,7 +8,7 @@ from tempfile import NamedTemporaryFile
 
 from pydantic import BaseModel, ConfigDict
 
-from frontend.review_rules import EPS, SCHEMAS, SECTIONS, evaluate
+from backend.review_rules import EPS, SCHEMAS, SECTIONS, evaluate
 
 SCALES = dict(UNITS=1, HUNDREDS=100, THOUSANDS=1000, LAKHS=100_000,
               MILLIONS=1_000_000, CRORES=10_000_000, BILLIONS=1_000_000_000)
@@ -62,7 +62,7 @@ def parse_date(header):
 
 
 def load_raw(root, kind):
-    source = root / 'artifacts' / 'extracted_json' / f'{kind}.json'
+    source = root / 'extracted_json' / f'{kind}.json'
     data = source.read_bytes()
     return data, SCHEMAS[kind][0].model_validate_json(data)
 
@@ -104,7 +104,7 @@ def approve(kind, raw, name, currency, scale, periods):
 
 def save(root, kind, original, previous, name, currency, scale, periods):
     current, raw = load_raw(root, kind)
-    out = root / 'artifacts' / 'verified_json' / f'{kind}.json'
+    out = root / 'verified_json' / f'{kind}.json'
     if current != original or (out.read_bytes() if out.exists() else None) != previous:
         raise ValueError('Files changed during review. Reload the page before saving.')
     payload = approve(kind, raw, name, currency, scale, periods)
