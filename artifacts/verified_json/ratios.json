@@ -1,0 +1,1973 @@
+{
+    "version": 1,
+    "entity_type": "COMPANY",
+    "nature_of_business": "MIXED",
+    "currency": "INR",
+    "warnings": [
+        "Turnover days assume annual flows and 365 days. Check duration before using growth and returns.",
+        "Receivable and payable turnover use operating revenue and reported net purchases as credit proxies.",
+        "Component sums include disclosed amounts only. Check partial debt, intangibles and capex disclosures.",
+        "Capital and liabilities use book classifications. No lender adjustments applied.",
+        "Reporting scope unconfirmed for one or more statements.",
+        "2016-03-31: using 2015-04-01 as the opening balance sheet."
+    ],
+    "periods": [
+        {
+            "date": "2015-04-01",
+            "opening_date": null,
+            "statements": [
+                "bs"
+            ],
+            "metrics": {
+                "revenue": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "operating revenue or net sales plus service, contract and other operating income",
+                    "reason": "Missing inputs for operating revenue or net sales plus service, contract and other operating income"
+                },
+                "cash": {
+                    "value": "138325000.000000",
+                    "unit": "currency",
+                    "formula": "cash equivalents or cash in hand plus bank balances",
+                    "reason": null
+                },
+                "debt": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "reported borrowings + current maturities + lease liabilities",
+                    "reason": "Missing inputs for reported borrowings + current maturities + lease liabilities"
+                },
+                "net_trade_working_capital": {
+                    "value": "170268000.000000",
+                    "unit": "currency",
+                    "formula": "reported inventory and trade receivables less trade payables",
+                    "reason": null
+                },
+                "net_debt": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "debt - cash",
+                    "reason": "Missing inputs for debt - cash"
+                },
+                "outside_liabilities": {
+                    "value": "515159000.000000",
+                    "unit": "currency",
+                    "formula": "bs.total_liabilities",
+                    "reason": null
+                },
+                "intangibles": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "goodwill + intangible assets including development",
+                    "reason": "Missing inputs for goodwill + intangible assets including development"
+                },
+                "tangible_net_worth": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "bs.total_equity - intangibles",
+                    "reason": "Missing inputs for bs.total_equity - intangibles"
+                },
+                "working_capital": {
+                    "value": "142480000.000000",
+                    "unit": "currency",
+                    "formula": "bs.total_current_assets - bs.total_current_liabilities",
+                    "reason": null
+                },
+                "capital_employed": {
+                    "value": "170878000.000000",
+                    "unit": "currency",
+                    "formula": "bs.total_assets - bs.total_current_liabilities",
+                    "reason": null
+                },
+                "gross_cash_accrual_proxy": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "pl.profit_after_tax + depreciation and amortization",
+                    "reason": "Missing inputs for pl.profit_after_tax + depreciation and amortization"
+                },
+                "capex": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "negative of signed fixed and intangible asset purchases",
+                    "reason": "Missing inputs for negative of signed fixed and intangible asset purchases"
+                },
+                "free_cash_flow": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "cf.net_cash_from_operating_activities - capex",
+                    "reason": "Missing inputs for cf.net_cash_from_operating_activities - capex"
+                },
+                "payables": {
+                    "value": "199158000.000000",
+                    "unit": "currency",
+                    "formula": "trade payables or MSME plus other trade payables",
+                    "reason": null
+                },
+                "purchases": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "purchases + stock-in-trade purchases - purchase returns",
+                    "reason": "Missing inputs for purchases + stock-in-trade purchases - purchase returns"
+                },
+                "finance": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "finance costs or interest plus other finance costs",
+                    "reason": "Missing inputs for finance costs or interest plus other finance costs"
+                },
+                "quick_assets": {
+                    "value": "571961000.000000",
+                    "unit": "currency",
+                    "formula": "bs.total_current_assets - bs.inventories",
+                    "reason": null
+                },
+                "adjusted_tangible_net_worth": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": null,
+                    "reason": "Requires approved lender adjustments and subordination evidence"
+                },
+                "dscr": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": null,
+                    "reason": "Requires scheduled principal, interest due and cash available for debt service"
+                },
+                "fixed_charge_coverage": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": null,
+                    "reason": "Requires fixed charge schedule and lease treatment"
+                },
+                "long_term_debt_to_equity": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "bs.long_term_borrowings / bs.total_equity",
+                    "reason": "Missing bs.long_term_borrowings"
+                },
+                "debt_to_cash_accrual_proxy": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / gross_cash_accrual_proxy",
+                    "reason": "Missing debt, gross_cash_accrual_proxy"
+                },
+                "current_ratio": {
+                    "value": "1.305312",
+                    "unit": "x",
+                    "formula": "bs.total_current_assets / bs.total_current_liabilities",
+                    "reason": null
+                },
+                "quick_ratio": {
+                    "value": "1.225622",
+                    "unit": "x",
+                    "formula": "quick_assets / bs.total_current_liabilities",
+                    "reason": null
+                },
+                "cash_ratio": {
+                    "value": "0.296409",
+                    "unit": "x",
+                    "formula": "cash / bs.total_current_liabilities",
+                    "reason": null
+                },
+                "debt_to_equity": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / bs.total_equity",
+                    "reason": "Missing debt"
+                },
+                "debt_to_tnw": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / tangible_net_worth",
+                    "reason": "Missing debt, tangible_net_worth"
+                },
+                "tol_to_tnw": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "outside_liabilities / tangible_net_worth",
+                    "reason": "Missing tangible_net_worth"
+                },
+                "tol_to_equity": {
+                    "value": "4.209262",
+                    "unit": "x",
+                    "formula": "outside_liabilities / bs.total_equity",
+                    "reason": null
+                },
+                "debt_to_ebitda": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / pl.ebitda",
+                    "reason": "Missing debt, pl.ebitda"
+                },
+                "net_debt_to_ebitda": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "net_debt / pl.ebitda",
+                    "reason": "Missing net_debt, pl.ebitda"
+                },
+                "interest_coverage": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "pl.operating_profit / pl.interest_expense",
+                    "reason": "Missing pl.operating_profit, pl.interest_expense"
+                },
+                "finance_cost_coverage": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "pl.operating_profit / finance",
+                    "reason": "Missing pl.operating_profit, finance"
+                },
+                "ebitda_finance_coverage": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "pl.ebitda / finance",
+                    "reason": "Missing pl.ebitda, finance"
+                },
+                "cash_accrual_to_debt_proxy": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "gross_cash_accrual_proxy / debt",
+                    "reason": "Missing gross_cash_accrual_proxy, debt"
+                },
+                "cfo_to_pat": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "cf.net_cash_from_operating_activities / pl.profit_after_tax",
+                    "reason": "Missing cf.net_cash_from_operating_activities, pl.profit_after_tax"
+                },
+                "cfo_to_debt": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "cf.net_cash_from_operating_activities / debt",
+                    "reason": "Missing cf.net_cash_from_operating_activities, debt"
+                },
+                "cfo_to_current_liabilities": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "cf.net_cash_from_operating_activities / bs.total_current_liabilities",
+                    "reason": "Missing cf.net_cash_from_operating_activities"
+                },
+                "capex_coverage": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "cf.net_cash_from_operating_activities / capex",
+                    "reason": "Missing cf.net_cash_from_operating_activities, capex"
+                },
+                "debt_to_cfo": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / cf.net_cash_from_operating_activities",
+                    "reason": "Missing debt, cf.net_cash_from_operating_activities"
+                },
+                "working_capital_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "working_capital / revenue * 100",
+                    "reason": "Missing revenue"
+                },
+                "trade_working_capital_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "net_trade_working_capital / revenue * 100",
+                    "reason": "Missing revenue"
+                },
+                "finance_cost_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "finance / revenue * 100",
+                    "reason": "Missing finance, revenue"
+                },
+                "capex_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "capex / revenue * 100",
+                    "reason": "Missing capex, revenue"
+                },
+                "receivables_to_current_assets": {
+                    "value": "54.541082",
+                    "unit": "%",
+                    "formula": "bs.trade_receivables / bs.total_current_assets * 100",
+                    "reason": null
+                },
+                "liabilities_to_assets": {
+                    "value": "80.803171",
+                    "unit": "%",
+                    "formula": "outside_liabilities / bs.total_assets * 100",
+                    "reason": null
+                },
+                "debt_to_assets": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "debt / bs.total_assets * 100",
+                    "reason": "Missing debt"
+                },
+                "equity_to_assets": {
+                    "value": "19.196515",
+                    "unit": "%",
+                    "formula": "bs.total_equity / bs.total_assets * 100",
+                    "reason": null
+                },
+                "short_term_borrowing_share": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "bs.short_term_borrowings / debt * 100",
+                    "reason": "Missing bs.short_term_borrowings, debt"
+                },
+                "related_party_loans_to_debt": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "bs.loans_from_related_parties / debt * 100",
+                    "reason": "Missing bs.loans_from_related_parties, debt"
+                },
+                "effective_tax_rate": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.total_tax_expense / pl.profit_before_tax * 100",
+                    "reason": "Missing pl.total_tax_expense, pl.profit_before_tax"
+                },
+                "cfo_to_ebitda": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "cf.net_cash_from_operating_activities / pl.ebitda * 100",
+                    "reason": "Missing cf.net_cash_from_operating_activities, pl.ebitda"
+                },
+                "intangibles_to_equity": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "intangibles / bs.total_equity * 100",
+                    "reason": "Missing intangibles"
+                },
+                "gross_margin": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.gross_profit / revenue * 100",
+                    "reason": "Missing pl.gross_profit, revenue"
+                },
+                "ebitda_margin": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.ebitda / revenue * 100",
+                    "reason": "Missing pl.ebitda, revenue"
+                },
+                "ebit_margin": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.operating_profit / revenue * 100",
+                    "reason": "Missing pl.operating_profit, revenue"
+                },
+                "pre_tax_margin": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.profit_before_tax / revenue * 100",
+                    "reason": "Missing pl.profit_before_tax, revenue"
+                },
+                "net_margin": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.profit_after_tax / revenue * 100",
+                    "reason": "Missing pl.profit_after_tax, revenue"
+                },
+                "cfo_margin": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "cf.net_cash_from_operating_activities / revenue * 100",
+                    "reason": "Missing cf.net_cash_from_operating_activities, revenue"
+                },
+                "free_cash_flow_margin": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "free_cash_flow / revenue * 100",
+                    "reason": "Missing free_cash_flow, revenue"
+                },
+                "roa": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.profit_after_tax / average(bs.total_assets) * 100",
+                    "reason": "Missing pl.profit_after_tax"
+                },
+                "return_on_net_worth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.profit_after_tax / average(bs.total_equity) * 100",
+                    "reason": "Missing pl.profit_after_tax"
+                },
+                "roce": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.operating_profit / average(capital_employed) * 100",
+                    "reason": "Missing pl.operating_profit"
+                },
+                "asset_turnover": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "revenue / average(bs.total_assets)",
+                    "reason": "Missing revenue"
+                },
+                "fixed_asset_turnover": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "revenue / average(bs.total_fixed_assets)",
+                    "reason": "Missing revenue"
+                },
+                "working_capital_turnover": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "revenue / average(working_capital)",
+                    "reason": "Missing revenue"
+                },
+                "inventory_turnover": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "pl.cost_of_goods_sold / average(bs.inventories)",
+                    "reason": "Missing pl.cost_of_goods_sold"
+                },
+                "inventory_days": {
+                    "value": null,
+                    "unit": "days",
+                    "formula": "365 / inventory_turnover",
+                    "reason": "Missing pl.cost_of_goods_sold"
+                },
+                "receivable_turnover": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "revenue / average(bs.trade_receivables)",
+                    "reason": "Missing revenue"
+                },
+                "receivable_days": {
+                    "value": null,
+                    "unit": "days",
+                    "formula": "365 / receivable_turnover",
+                    "reason": "Missing revenue"
+                },
+                "payable_turnover": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "purchases / average(payables)",
+                    "reason": "Missing purchases"
+                },
+                "payable_days": {
+                    "value": null,
+                    "unit": "days",
+                    "formula": "365 / payable_turnover",
+                    "reason": "Missing purchases"
+                },
+                "operating_cycle": {
+                    "value": null,
+                    "unit": "days",
+                    "formula": "inventory_days + receivable_days",
+                    "reason": "Missing cycle component"
+                },
+                "cash_conversion_cycle": {
+                    "value": null,
+                    "unit": "days",
+                    "formula": "operating_cycle - payable_days",
+                    "reason": "Missing cycle component"
+                },
+                "revenue_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in revenue / prior revenue * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "ebitda_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in pl.ebitda / prior pl.ebitda * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "pat_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in pl.profit_after_tax / prior pl.profit_after_tax * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "net_worth_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in bs.total_equity / prior bs.total_equity * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "debt_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in debt / prior debt * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "asset_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in bs.total_assets / prior bs.total_assets * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "cfo_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in cf.net_cash_from_operating_activities / prior cf.net_cash_from_operating_activities * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "receivables_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in bs.trade_receivables / prior bs.trade_receivables * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "inventory_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in bs.inventories / prior bs.inventories * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "basic_eps": {
+                    "value": null,
+                    "unit": "currency/share",
+                    "formula": "pl.basic_eps or combined EPS",
+                    "reason": "Missing inputs for pl.basic_eps or combined EPS"
+                },
+                "diluted_eps": {
+                    "value": null,
+                    "unit": "currency/share",
+                    "formula": "pl.diluted_eps or combined EPS",
+                    "reason": "Missing inputs for pl.diluted_eps or combined EPS"
+                },
+                "dividends": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "-cf.dividends_paid",
+                    "reason": "Missing inputs for -cf.dividends_paid"
+                },
+                "cash_dividend_payout": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "dividends / pl.profit_after_tax * 100",
+                    "reason": "Missing dividends, pl.profit_after_tax"
+                },
+                "reserves_to_share_capital": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "bs.reserves_and_surplus / bs.share_capital * 100",
+                    "reason": "Missing bs.reserves_and_surplus"
+                },
+                "director_remuneration_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.directors_remuneration / revenue * 100",
+                    "reason": "Missing pl.directors_remuneration, revenue"
+                },
+                "promoter_loans_to_debt": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": null,
+                    "reason": "Requires separately classified promoter loans"
+                },
+                "cash_retention_proxy": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "100 - cash payout or drawings percentage",
+                    "reason": "Missing payout ratio"
+                },
+                "contingent_liabilities_to_tnw": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": null,
+                    "reason": "Requires contingent liability notes"
+                },
+                "related_party_advances_to_tnw": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": null,
+                    "reason": "Requires classified related party advances"
+                },
+                "materials_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.cost_of_materials_consumed / revenue * 100",
+                    "reason": "Missing pl.cost_of_materials_consumed, revenue"
+                },
+                "power_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.power_and_fuel / revenue * 100",
+                    "reason": "Missing pl.power_and_fuel, revenue"
+                },
+                "wages_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.direct_wages / revenue * 100",
+                    "reason": "Missing pl.direct_wages, revenue"
+                },
+                "employee_cost_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.employee_benefits_expense / revenue * 100",
+                    "reason": "Missing pl.employee_benefits_expense, revenue"
+                },
+                "service_cost_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.cost_of_services / revenue * 100",
+                    "reason": "Missing pl.cost_of_services, revenue"
+                },
+                "stock_purchases_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.purchases_of_stock_in_trade / revenue * 100",
+                    "reason": "Missing pl.purchases_of_stock_in_trade, revenue"
+                },
+                "contract_receipts_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.contract_receipts / revenue * 100",
+                    "reason": "Missing pl.contract_receipts, revenue"
+                },
+                "contract_cost_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.contract_costs / revenue * 100",
+                    "reason": "Missing pl.contract_costs, revenue"
+                },
+                "plant_to_assets": {
+                    "value": "0.314329",
+                    "unit": "%",
+                    "formula": "bs.property_plant_equipment / bs.total_assets * 100",
+                    "reason": null
+                },
+                "wip_days": {
+                    "value": null,
+                    "unit": "days",
+                    "formula": null,
+                    "reason": "Requires separate production WIP and production costs"
+                },
+                "raw_material_days": {
+                    "value": null,
+                    "unit": "days",
+                    "formula": null,
+                    "reason": "Requires raw material inventory split"
+                },
+                "inventory_to_assets": {
+                    "value": "5.833129",
+                    "unit": "%",
+                    "formula": "bs.inventories / bs.total_assets * 100",
+                    "reason": null
+                },
+                "project_leverage": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": null,
+                    "reason": "Requires project debt and project equity"
+                },
+                "retention_to_receivables": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": null,
+                    "reason": "Requires retention amounts"
+                }
+            }
+        },
+        {
+            "date": "2016-03-31",
+            "opening_date": "2015-04-01",
+            "statements": [
+                "bs",
+                "pl",
+                "cf"
+            ],
+            "metrics": {
+                "revenue": {
+                    "value": "1134787000.000000",
+                    "unit": "currency",
+                    "formula": "operating revenue or net sales plus service, contract and other operating income",
+                    "reason": null
+                },
+                "cash": {
+                    "value": "144738000.000000",
+                    "unit": "currency",
+                    "formula": "cash equivalents or cash in hand plus bank balances",
+                    "reason": null
+                },
+                "debt": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "reported borrowings + current maturities + lease liabilities",
+                    "reason": "Missing inputs for reported borrowings + current maturities + lease liabilities"
+                },
+                "net_trade_working_capital": {
+                    "value": "167515000.000000",
+                    "unit": "currency",
+                    "formula": "reported inventory and trade receivables less trade payables",
+                    "reason": null
+                },
+                "net_debt": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "debt - cash",
+                    "reason": "Missing inputs for debt - cash"
+                },
+                "outside_liabilities": {
+                    "value": "450097000.000000",
+                    "unit": "currency",
+                    "formula": "bs.total_liabilities",
+                    "reason": null
+                },
+                "intangibles": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "goodwill + intangible assets including development",
+                    "reason": "Missing inputs for goodwill + intangible assets including development"
+                },
+                "tangible_net_worth": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "bs.total_equity - intangibles",
+                    "reason": "Missing inputs for bs.total_equity - intangibles"
+                },
+                "working_capital": {
+                    "value": "173960000.000000",
+                    "unit": "currency",
+                    "formula": "bs.total_current_assets - bs.total_current_liabilities",
+                    "reason": null
+                },
+                "capital_employed": {
+                    "value": "194982000.000000",
+                    "unit": "currency",
+                    "formula": "bs.total_assets - bs.total_current_liabilities",
+                    "reason": null
+                },
+                "gross_cash_accrual_proxy": {
+                    "value": "33146000.000000",
+                    "unit": "currency",
+                    "formula": "pl.profit_after_tax + depreciation and amortization",
+                    "reason": null
+                },
+                "capex": {
+                    "value": "587000.000000",
+                    "unit": "currency",
+                    "formula": "negative of signed fixed and intangible asset purchases",
+                    "reason": null
+                },
+                "free_cash_flow": {
+                    "value": "1000.000000",
+                    "unit": "currency",
+                    "formula": "cf.net_cash_from_operating_activities - capex",
+                    "reason": null
+                },
+                "payables": {
+                    "value": "176716000.000000",
+                    "unit": "currency",
+                    "formula": "trade payables or MSME plus other trade payables",
+                    "reason": null
+                },
+                "purchases": {
+                    "value": "40137000.000000",
+                    "unit": "currency",
+                    "formula": "purchases + stock-in-trade purchases - purchase returns",
+                    "reason": null
+                },
+                "finance": {
+                    "value": "3892000.000000",
+                    "unit": "currency",
+                    "formula": "finance costs or interest plus other finance costs",
+                    "reason": null
+                },
+                "quick_assets": {
+                    "value": "577222000.000000",
+                    "unit": "currency",
+                    "formula": "bs.total_current_assets - bs.inventories",
+                    "reason": null
+                },
+                "adjusted_tangible_net_worth": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": null,
+                    "reason": "Requires approved lender adjustments and subordination evidence"
+                },
+                "dscr": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": null,
+                    "reason": "Requires scheduled principal, interest due and cash available for debt service"
+                },
+                "fixed_charge_coverage": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": null,
+                    "reason": "Requires fixed charge schedule and lease treatment"
+                },
+                "long_term_debt_to_equity": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "bs.long_term_borrowings / bs.total_equity",
+                    "reason": "Missing bs.long_term_borrowings"
+                },
+                "debt_to_cash_accrual_proxy": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / gross_cash_accrual_proxy",
+                    "reason": "Missing debt"
+                },
+                "current_ratio": {
+                    "value": "1.426822",
+                    "unit": "x",
+                    "formula": "bs.total_current_assets / bs.total_current_liabilities",
+                    "reason": null
+                },
+                "quick_ratio": {
+                    "value": "1.416252",
+                    "unit": "x",
+                    "formula": "quick_assets / bs.total_current_liabilities",
+                    "reason": null
+                },
+                "cash_ratio": {
+                    "value": "0.355124",
+                    "unit": "x",
+                    "formula": "cash / bs.total_current_liabilities",
+                    "reason": null
+                },
+                "debt_to_equity": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / bs.total_equity",
+                    "reason": "Missing debt"
+                },
+                "debt_to_tnw": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / tangible_net_worth",
+                    "reason": "Missing debt, tangible_net_worth"
+                },
+                "tol_to_tnw": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "outside_liabilities / tangible_net_worth",
+                    "reason": "Missing tangible_net_worth"
+                },
+                "tol_to_equity": {
+                    "value": "2.952346",
+                    "unit": "x",
+                    "formula": "outside_liabilities / bs.total_equity",
+                    "reason": null
+                },
+                "debt_to_ebitda": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / pl.ebitda",
+                    "reason": "Missing debt"
+                },
+                "net_debt_to_ebitda": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "net_debt / pl.ebitda",
+                    "reason": "Missing net_debt"
+                },
+                "interest_coverage": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "pl.operating_profit / pl.interest_expense",
+                    "reason": "Missing pl.interest_expense"
+                },
+                "finance_cost_coverage": {
+                    "value": "10.558325",
+                    "unit": "x",
+                    "formula": "pl.operating_profit / finance",
+                    "reason": null
+                },
+                "ebitda_finance_coverage": {
+                    "value": "10.735355",
+                    "unit": "x",
+                    "formula": "pl.ebitda / finance",
+                    "reason": null
+                },
+                "cash_accrual_to_debt_proxy": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "gross_cash_accrual_proxy / debt",
+                    "reason": "Missing debt"
+                },
+                "cfo_to_pat": {
+                    "value": "0.018116",
+                    "unit": "x",
+                    "formula": "cf.net_cash_from_operating_activities / pl.profit_after_tax",
+                    "reason": null
+                },
+                "cfo_to_debt": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "cf.net_cash_from_operating_activities / debt",
+                    "reason": "Missing debt"
+                },
+                "cfo_to_current_liabilities": {
+                    "value": "0.001443",
+                    "unit": "x",
+                    "formula": "cf.net_cash_from_operating_activities / bs.total_current_liabilities",
+                    "reason": null
+                },
+                "capex_coverage": {
+                    "value": "1.001704",
+                    "unit": "x",
+                    "formula": "cf.net_cash_from_operating_activities / capex",
+                    "reason": null
+                },
+                "debt_to_cfo": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / cf.net_cash_from_operating_activities",
+                    "reason": "Missing debt"
+                },
+                "working_capital_to_revenue": {
+                    "value": "15.329749",
+                    "unit": "%",
+                    "formula": "working_capital / revenue * 100",
+                    "reason": null
+                },
+                "trade_working_capital_to_revenue": {
+                    "value": "14.761801",
+                    "unit": "%",
+                    "formula": "net_trade_working_capital / revenue * 100",
+                    "reason": null
+                },
+                "finance_cost_to_revenue": {
+                    "value": "0.342972",
+                    "unit": "%",
+                    "formula": "finance / revenue * 100",
+                    "reason": null
+                },
+                "capex_to_revenue": {
+                    "value": "0.051728",
+                    "unit": "%",
+                    "formula": "capex / revenue * 100",
+                    "reason": null
+                },
+                "receivables_to_current_assets": {
+                    "value": "58.453218",
+                    "unit": "%",
+                    "formula": "bs.trade_receivables / bs.total_current_assets * 100",
+                    "reason": null
+                },
+                "liabilities_to_assets": {
+                    "value": "74.698449",
+                    "unit": "%",
+                    "formula": "outside_liabilities / bs.total_assets * 100",
+                    "reason": null
+                },
+                "debt_to_assets": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "debt / bs.total_assets * 100",
+                    "reason": "Missing debt"
+                },
+                "equity_to_assets": {
+                    "value": "25.301385",
+                    "unit": "%",
+                    "formula": "bs.total_equity / bs.total_assets * 100",
+                    "reason": null
+                },
+                "short_term_borrowing_share": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "bs.short_term_borrowings / debt * 100",
+                    "reason": "Missing bs.short_term_borrowings, debt"
+                },
+                "related_party_loans_to_debt": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "bs.loans_from_related_parties / debt * 100",
+                    "reason": "Missing bs.loans_from_related_parties, debt"
+                },
+                "effective_tax_rate": {
+                    "value": "35.286612",
+                    "unit": "%",
+                    "formula": "pl.total_tax_expense / pl.profit_before_tax * 100",
+                    "reason": null
+                },
+                "cfo_to_ebitda": {
+                    "value": "1.407305",
+                    "unit": "%",
+                    "formula": "cf.net_cash_from_operating_activities / pl.ebitda * 100",
+                    "reason": null
+                },
+                "intangibles_to_equity": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "intangibles / bs.total_equity * 100",
+                    "reason": "Missing intangibles"
+                },
+                "gross_margin": {
+                    "value": "6.605909",
+                    "unit": "%",
+                    "formula": "pl.gross_profit / revenue * 100",
+                    "reason": null
+                },
+                "ebitda_margin": {
+                    "value": "3.681924",
+                    "unit": "%",
+                    "formula": "pl.ebitda / revenue * 100",
+                    "reason": null
+                },
+                "ebit_margin": {
+                    "value": "3.621208",
+                    "unit": "%",
+                    "formula": "pl.operating_profit / revenue * 100",
+                    "reason": null
+                },
+                "pre_tax_margin": {
+                    "value": "4.419772",
+                    "unit": "%",
+                    "formula": "pl.profit_before_tax / revenue * 100",
+                    "reason": null
+                },
+                "net_margin": {
+                    "value": "2.860184",
+                    "unit": "%",
+                    "formula": "pl.profit_after_tax / revenue * 100",
+                    "reason": null
+                },
+                "cfo_margin": {
+                    "value": "0.051816",
+                    "unit": "%",
+                    "formula": "cf.net_cash_from_operating_activities / revenue * 100",
+                    "reason": null
+                },
+                "free_cash_flow_margin": {
+                    "value": "0.000088",
+                    "unit": "%",
+                    "formula": "free_cash_flow / revenue * 100",
+                    "reason": null
+                },
+                "roa": {
+                    "value": "5.234578",
+                    "unit": "%",
+                    "formula": "pl.profit_after_tax / average(bs.total_assets) * 100",
+                    "reason": null
+                },
+                "return_on_net_worth": {
+                    "value": "23.618747",
+                    "unit": "%",
+                    "formula": "pl.profit_after_tax / average(bs.total_equity) * 100",
+                    "reason": null
+                },
+                "roce": {
+                    "value": "22.463784",
+                    "unit": "%",
+                    "formula": "pl.operating_profit / average(capital_employed) * 100",
+                    "reason": null
+                },
+                "asset_turnover": {
+                    "value": "1.830154",
+                    "unit": "x",
+                    "formula": "revenue / average(bs.total_assets)",
+                    "reason": null
+                },
+                "fixed_asset_turnover": {
+                    "value": "581.048131",
+                    "unit": "x",
+                    "formula": "revenue / average(bs.total_fixed_assets)",
+                    "reason": null
+                },
+                "working_capital_turnover": {
+                    "value": "7.172210",
+                    "unit": "x",
+                    "formula": "revenue / average(working_capital)",
+                    "reason": null
+                },
+                "inventory_turnover": {
+                    "value": "51.079548",
+                    "unit": "x",
+                    "formula": "pl.cost_of_goods_sold / average(bs.inventories)",
+                    "reason": null
+                },
+                "inventory_days": {
+                    "value": "7.145717",
+                    "unit": "days",
+                    "formula": "365 / inventory_turnover",
+                    "reason": null
+                },
+                "receivable_turnover": {
+                    "value": "3.376538",
+                    "unit": "x",
+                    "formula": "revenue / average(bs.trade_receivables)",
+                    "reason": null
+                },
+                "receivable_days": {
+                    "value": "108.098877",
+                    "unit": "days",
+                    "formula": "365 / receivable_turnover",
+                    "reason": null
+                },
+                "payable_turnover": {
+                    "value": "0.213566",
+                    "unit": "x",
+                    "formula": "purchases / average(payables)",
+                    "reason": null
+                },
+                "payable_days": {
+                    "value": "1709.071555",
+                    "unit": "days",
+                    "formula": "365 / payable_turnover",
+                    "reason": null
+                },
+                "operating_cycle": {
+                    "value": "115.244594",
+                    "unit": "days",
+                    "formula": "inventory_days + receivable_days",
+                    "reason": null
+                },
+                "cash_conversion_cycle": {
+                    "value": "-1593.826961",
+                    "unit": "days",
+                    "formula": "operating_cycle - payable_days",
+                    "reason": null
+                },
+                "revenue_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in revenue / prior revenue * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "ebitda_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in pl.ebitda / prior pl.ebitda * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "pat_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in pl.profit_after_tax / prior pl.profit_after_tax * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "net_worth_growth": {
+                    "value": "24.567152",
+                    "unit": "%",
+                    "formula": "YoY change in bs.total_equity / prior bs.total_equity * 100",
+                    "reason": null
+                },
+                "debt_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in debt / prior debt * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "asset_growth": {
+                    "value": "-5.489155",
+                    "unit": "%",
+                    "formula": "YoY change in bs.total_assets / prior bs.total_assets * 100",
+                    "reason": null
+                },
+                "cfo_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in cf.net_cash_from_operating_activities / prior cf.net_cash_from_operating_activities * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "receivables_growth": {
+                    "value": "2.313409",
+                    "unit": "%",
+                    "formula": "YoY change in bs.trade_receivables / prior bs.trade_receivables * 100",
+                    "reason": null
+                },
+                "inventory_growth": {
+                    "value": "-88.415929",
+                    "unit": "%",
+                    "formula": "YoY change in bs.inventories / prior bs.inventories * 100",
+                    "reason": null
+                },
+                "basic_eps": {
+                    "value": "321.800000",
+                    "unit": "currency/share",
+                    "formula": "pl.basic_eps or combined EPS",
+                    "reason": null
+                },
+                "diluted_eps": {
+                    "value": "321.800000",
+                    "unit": "currency/share",
+                    "formula": "pl.diluted_eps or combined EPS",
+                    "reason": null
+                },
+                "dividends": {
+                    "value": "2407000.000000",
+                    "unit": "currency",
+                    "formula": "-cf.dividends_paid",
+                    "reason": null
+                },
+                "cash_dividend_payout": {
+                    "value": "7.415966",
+                    "unit": "%",
+                    "formula": "dividends / pl.profit_after_tax * 100",
+                    "reason": null
+                },
+                "reserves_to_share_capital": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "bs.reserves_and_surplus / bs.share_capital * 100",
+                    "reason": "Missing bs.reserves_and_surplus"
+                },
+                "director_remuneration_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.directors_remuneration / revenue * 100",
+                    "reason": "Missing pl.directors_remuneration"
+                },
+                "promoter_loans_to_debt": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": null,
+                    "reason": "Requires separately classified promoter loans"
+                },
+                "cash_retention_proxy": {
+                    "value": "92.584034",
+                    "unit": "%",
+                    "formula": "100 - cash payout or drawings percentage",
+                    "reason": null
+                },
+                "contingent_liabilities_to_tnw": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": null,
+                    "reason": "Requires contingent liability notes"
+                },
+                "related_party_advances_to_tnw": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": null,
+                    "reason": "Requires classified related party advances"
+                },
+                "materials_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.cost_of_materials_consumed / revenue * 100",
+                    "reason": "Missing pl.cost_of_materials_consumed"
+                },
+                "power_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.power_and_fuel / revenue * 100",
+                    "reason": "Missing pl.power_and_fuel"
+                },
+                "wages_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.direct_wages / revenue * 100",
+                    "reason": "Missing pl.direct_wages"
+                },
+                "employee_cost_to_revenue": {
+                    "value": "2.015885",
+                    "unit": "%",
+                    "formula": "pl.employee_benefits_expense / revenue * 100",
+                    "reason": null
+                },
+                "service_cost_to_revenue": {
+                    "value": "72.379222",
+                    "unit": "%",
+                    "formula": "pl.cost_of_services / revenue * 100",
+                    "reason": null
+                },
+                "stock_purchases_to_revenue": {
+                    "value": "3.536963",
+                    "unit": "%",
+                    "formula": "pl.purchases_of_stock_in_trade / revenue * 100",
+                    "reason": null
+                },
+                "contract_receipts_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.contract_receipts / revenue * 100",
+                    "reason": "Missing pl.contract_receipts"
+                },
+                "contract_cost_to_revenue": {
+                    "value": "14.513473",
+                    "unit": "%",
+                    "formula": "pl.contract_costs / revenue * 100",
+                    "reason": null
+                },
+                "plant_to_assets": {
+                    "value": "0.315657",
+                    "unit": "%",
+                    "formula": "bs.property_plant_equipment / bs.total_assets * 100",
+                    "reason": null
+                },
+                "wip_days": {
+                    "value": null,
+                    "unit": "days",
+                    "formula": null,
+                    "reason": "Requires separate production WIP and production costs"
+                },
+                "raw_material_days": {
+                    "value": null,
+                    "unit": "days",
+                    "formula": null,
+                    "reason": "Requires raw material inventory split"
+                },
+                "inventory_to_assets": {
+                    "value": "0.714959",
+                    "unit": "%",
+                    "formula": "bs.inventories / bs.total_assets * 100",
+                    "reason": null
+                },
+                "project_leverage": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": null,
+                    "reason": "Requires project debt and project equity"
+                },
+                "retention_to_receivables": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": null,
+                    "reason": "Requires retention amounts"
+                }
+            }
+        },
+        {
+            "date": "2017-03-31",
+            "opening_date": "2016-03-31",
+            "statements": [
+                "bs",
+                "pl",
+                "cf"
+            ],
+            "metrics": {
+                "revenue": {
+                    "value": "1461978000.000000",
+                    "unit": "currency",
+                    "formula": "operating revenue or net sales plus service, contract and other operating income",
+                    "reason": null
+                },
+                "cash": {
+                    "value": "282064000.000000",
+                    "unit": "currency",
+                    "formula": "cash equivalents or cash in hand plus bank balances",
+                    "reason": null
+                },
+                "debt": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "reported borrowings + current maturities + lease liabilities",
+                    "reason": "Missing inputs for reported borrowings + current maturities + lease liabilities"
+                },
+                "net_trade_working_capital": {
+                    "value": "214815000.000000",
+                    "unit": "currency",
+                    "formula": "reported inventory and trade receivables less trade payables",
+                    "reason": null
+                },
+                "net_debt": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "debt - cash",
+                    "reason": "Missing inputs for debt - cash"
+                },
+                "outside_liabilities": {
+                    "value": "786767000.000000",
+                    "unit": "currency",
+                    "formula": "bs.total_liabilities",
+                    "reason": null
+                },
+                "intangibles": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "goodwill + intangible assets including development",
+                    "reason": "Missing inputs for goodwill + intangible assets including development"
+                },
+                "tangible_net_worth": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": "bs.total_equity - intangibles",
+                    "reason": "Missing inputs for bs.total_equity - intangibles"
+                },
+                "working_capital": {
+                    "value": "312924000.000000",
+                    "unit": "currency",
+                    "formula": "bs.total_current_assets - bs.total_current_liabilities",
+                    "reason": null
+                },
+                "capital_employed": {
+                    "value": "323295000.000000",
+                    "unit": "currency",
+                    "formula": "bs.total_assets - bs.total_current_liabilities",
+                    "reason": null
+                },
+                "gross_cash_accrual_proxy": {
+                    "value": "37528000.000000",
+                    "unit": "currency",
+                    "formula": "pl.profit_after_tax + depreciation and amortization",
+                    "reason": null
+                },
+                "capex": {
+                    "value": "1164000.000000",
+                    "unit": "currency",
+                    "formula": "negative of signed fixed and intangible asset purchases",
+                    "reason": null
+                },
+                "free_cash_flow": {
+                    "value": "129445000.000000",
+                    "unit": "currency",
+                    "formula": "cf.net_cash_from_operating_activities - capex",
+                    "reason": null
+                },
+                "payables": {
+                    "value": "360474000.000000",
+                    "unit": "currency",
+                    "formula": "trade payables or MSME plus other trade payables",
+                    "reason": null
+                },
+                "purchases": {
+                    "value": "16662000.000000",
+                    "unit": "currency",
+                    "formula": "purchases + stock-in-trade purchases - purchase returns",
+                    "reason": null
+                },
+                "finance": {
+                    "value": "7018000.000000",
+                    "unit": "currency",
+                    "formula": "finance costs or interest plus other finance costs",
+                    "reason": null
+                },
+                "quick_assets": {
+                    "value": "959573000.000000",
+                    "unit": "currency",
+                    "formula": "bs.total_current_assets - bs.inventories",
+                    "reason": null
+                },
+                "adjusted_tangible_net_worth": {
+                    "value": null,
+                    "unit": "currency",
+                    "formula": null,
+                    "reason": "Requires approved lender adjustments and subordination evidence"
+                },
+                "dscr": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": null,
+                    "reason": "Requires scheduled principal, interest due and cash available for debt service"
+                },
+                "fixed_charge_coverage": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": null,
+                    "reason": "Requires fixed charge schedule and lease treatment"
+                },
+                "long_term_debt_to_equity": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "bs.long_term_borrowings / bs.total_equity",
+                    "reason": "Missing bs.long_term_borrowings"
+                },
+                "debt_to_cash_accrual_proxy": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / gross_cash_accrual_proxy",
+                    "reason": "Missing debt"
+                },
+                "current_ratio": {
+                    "value": "1.481893",
+                    "unit": "x",
+                    "formula": "bs.total_current_assets / bs.total_current_liabilities",
+                    "reason": null
+                },
+                "quick_ratio": {
+                    "value": "1.477712",
+                    "unit": "x",
+                    "formula": "quick_assets / bs.total_current_liabilities",
+                    "reason": null
+                },
+                "cash_ratio": {
+                    "value": "0.434370",
+                    "unit": "x",
+                    "formula": "cash / bs.total_current_liabilities",
+                    "reason": null
+                },
+                "debt_to_equity": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / bs.total_equity",
+                    "reason": "Missing debt"
+                },
+                "debt_to_tnw": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / tangible_net_worth",
+                    "reason": "Missing debt, tangible_net_worth"
+                },
+                "tol_to_tnw": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "outside_liabilities / tangible_net_worth",
+                    "reason": "Missing tangible_net_worth"
+                },
+                "tol_to_equity": {
+                    "value": "4.232388",
+                    "unit": "x",
+                    "formula": "outside_liabilities / bs.total_equity",
+                    "reason": null
+                },
+                "debt_to_ebitda": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / pl.ebitda",
+                    "reason": "Missing debt"
+                },
+                "net_debt_to_ebitda": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "net_debt / pl.ebitda",
+                    "reason": "Missing net_debt"
+                },
+                "interest_coverage": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "pl.operating_profit / pl.interest_expense",
+                    "reason": "Missing pl.interest_expense"
+                },
+                "finance_cost_coverage": {
+                    "value": "6.527928",
+                    "unit": "x",
+                    "formula": "pl.operating_profit / finance",
+                    "reason": null
+                },
+                "ebitda_finance_coverage": {
+                    "value": "6.630379",
+                    "unit": "x",
+                    "formula": "pl.ebitda / finance",
+                    "reason": null
+                },
+                "cash_accrual_to_debt_proxy": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "gross_cash_accrual_proxy / debt",
+                    "reason": "Missing debt"
+                },
+                "cfo_to_pat": {
+                    "value": "3.548290",
+                    "unit": "x",
+                    "formula": "cf.net_cash_from_operating_activities / pl.profit_after_tax",
+                    "reason": null
+                },
+                "cfo_to_debt": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "cf.net_cash_from_operating_activities / debt",
+                    "reason": "Missing debt"
+                },
+                "cfo_to_current_liabilities": {
+                    "value": "0.201134",
+                    "unit": "x",
+                    "formula": "cf.net_cash_from_operating_activities / bs.total_current_liabilities",
+                    "reason": null
+                },
+                "capex_coverage": {
+                    "value": "112.207045",
+                    "unit": "x",
+                    "formula": "cf.net_cash_from_operating_activities / capex",
+                    "reason": null
+                },
+                "debt_to_cfo": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": "debt / cf.net_cash_from_operating_activities",
+                    "reason": "Missing debt"
+                },
+                "working_capital_to_revenue": {
+                    "value": "21.404152",
+                    "unit": "%",
+                    "formula": "working_capital / revenue * 100",
+                    "reason": null
+                },
+                "trade_working_capital_to_revenue": {
+                    "value": "14.693450",
+                    "unit": "%",
+                    "formula": "net_trade_working_capital / revenue * 100",
+                    "reason": null
+                },
+                "finance_cost_to_revenue": {
+                    "value": "0.480035",
+                    "unit": "%",
+                    "formula": "finance / revenue * 100",
+                    "reason": null
+                },
+                "capex_to_revenue": {
+                    "value": "0.079618",
+                    "unit": "%",
+                    "formula": "capex / revenue * 100",
+                    "reason": null
+                },
+                "receivables_to_current_assets": {
+                    "value": "59.501314",
+                    "unit": "%",
+                    "formula": "bs.trade_receivables / bs.total_current_assets * 100",
+                    "reason": null
+                },
+                "liabilities_to_assets": {
+                    "value": "80.888266",
+                    "unit": "%",
+                    "formula": "outside_liabilities / bs.total_assets * 100",
+                    "reason": null
+                },
+                "debt_to_assets": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "debt / bs.total_assets * 100",
+                    "reason": "Missing debt"
+                },
+                "equity_to_assets": {
+                    "value": "19.111734",
+                    "unit": "%",
+                    "formula": "bs.total_equity / bs.total_assets * 100",
+                    "reason": null
+                },
+                "short_term_borrowing_share": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "bs.short_term_borrowings / debt * 100",
+                    "reason": "Missing bs.short_term_borrowings, debt"
+                },
+                "related_party_loans_to_debt": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "bs.loans_from_related_parties / debt * 100",
+                    "reason": "Missing bs.loans_from_related_parties, debt"
+                },
+                "effective_tax_rate": {
+                    "value": "32.972176",
+                    "unit": "%",
+                    "formula": "pl.total_tax_expense / pl.profit_before_tax * 100",
+                    "reason": null
+                },
+                "cfo_to_ebitda": {
+                    "value": "280.686409",
+                    "unit": "%",
+                    "formula": "cf.net_cash_from_operating_activities / pl.ebitda * 100",
+                    "reason": null
+                },
+                "intangibles_to_equity": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "intangibles / bs.total_equity * 100",
+                    "reason": "Missing intangibles"
+                },
+                "gross_margin": {
+                    "value": "5.664654",
+                    "unit": "%",
+                    "formula": "pl.gross_profit / revenue * 100",
+                    "reason": null
+                },
+                "ebitda_margin": {
+                    "value": "3.182811",
+                    "unit": "%",
+                    "formula": "pl.ebitda / revenue * 100",
+                    "reason": null
+                },
+                "ebit_margin": {
+                    "value": "3.133631",
+                    "unit": "%",
+                    "formula": "pl.operating_profit / revenue * 100",
+                    "reason": null
+                },
+                "pre_tax_margin": {
+                    "value": "3.756281",
+                    "unit": "%",
+                    "formula": "pl.profit_before_tax / revenue * 100",
+                    "reason": null
+                },
+                "net_margin": {
+                    "value": "2.517753",
+                    "unit": "%",
+                    "formula": "pl.profit_after_tax / revenue * 100",
+                    "reason": null
+                },
+                "cfo_margin": {
+                    "value": "8.933719",
+                    "unit": "%",
+                    "formula": "cf.net_cash_from_operating_activities / revenue * 100",
+                    "reason": null
+                },
+                "free_cash_flow_margin": {
+                    "value": "8.854100",
+                    "unit": "%",
+                    "formula": "free_cash_flow / revenue * 100",
+                    "reason": null
+                },
+                "roa": {
+                    "value": "4.673533",
+                    "unit": "%",
+                    "formula": "pl.profit_after_tax / average(bs.total_assets) * 100",
+                    "reason": null
+                },
+                "return_on_net_worth": {
+                    "value": "21.758200",
+                    "unit": "%",
+                    "formula": "pl.profit_after_tax / average(bs.total_equity) * 100",
+                    "reason": null
+                },
+                "roce": {
+                    "value": "17.678963",
+                    "unit": "%",
+                    "formula": "pl.operating_profit / average(capital_employed) * 100",
+                    "reason": null
+                },
+                "asset_turnover": {
+                    "value": "1.856231",
+                    "unit": "x",
+                    "formula": "revenue / average(bs.total_assets)",
+                    "reason": null
+                },
+                "fixed_asset_turnover": {
+                    "value": "692.388350",
+                    "unit": "x",
+                    "formula": "revenue / average(bs.total_fixed_assets)",
+                    "reason": null
+                },
+                "working_capital_turnover": {
+                    "value": "6.005447",
+                    "unit": "x",
+                    "formula": "revenue / average(working_capital)",
+                    "reason": null
+                },
+                "inventory_turnover": {
+                    "value": "392.755802",
+                    "unit": "x",
+                    "formula": "pl.cost_of_goods_sold / average(bs.inventories)",
+                    "reason": null
+                },
+                "inventory_days": {
+                    "value": "0.929331",
+                    "unit": "days",
+                    "formula": "365 / inventory_turnover",
+                    "reason": null
+                },
+                "receivable_turnover": {
+                    "value": "3.204346",
+                    "unit": "x",
+                    "formula": "revenue / average(bs.trade_receivables)",
+                    "reason": null
+                },
+                "receivable_days": {
+                    "value": "113.907803",
+                    "unit": "days",
+                    "formula": "365 / receivable_turnover",
+                    "reason": null
+                },
+                "payable_turnover": {
+                    "value": "0.062034",
+                    "unit": "x",
+                    "formula": "purchases / average(payables)",
+                    "reason": null
+                },
+                "payable_days": {
+                    "value": "5883.877986",
+                    "unit": "days",
+                    "formula": "365 / payable_turnover",
+                    "reason": null
+                },
+                "operating_cycle": {
+                    "value": "114.837134",
+                    "unit": "days",
+                    "formula": "inventory_days + receivable_days",
+                    "reason": null
+                },
+                "cash_conversion_cycle": {
+                    "value": "-5769.040852",
+                    "unit": "days",
+                    "formula": "operating_cycle - payable_days",
+                    "reason": null
+                },
+                "revenue_growth": {
+                    "value": "28.832812",
+                    "unit": "%",
+                    "formula": "YoY change in revenue / prior revenue * 100",
+                    "reason": null
+                },
+                "ebitda_growth": {
+                    "value": "11.368532",
+                    "unit": "%",
+                    "formula": "YoY change in pl.ebitda / prior pl.ebitda * 100",
+                    "reason": null
+                },
+                "pat_growth": {
+                    "value": "13.408510",
+                    "unit": "%",
+                    "formula": "YoY change in pl.profit_after_tax / prior pl.profit_after_tax * 100",
+                    "reason": null
+                },
+                "net_worth_growth": {
+                    "value": "21.933173",
+                    "unit": "%",
+                    "formula": "YoY change in bs.total_equity / prior bs.total_equity * 100",
+                    "reason": null
+                },
+                "debt_growth": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "YoY change in debt / prior debt * 100",
+                    "reason": "Requires current value and positive prior-year base"
+                },
+                "asset_growth": {
+                    "value": "61.423246",
+                    "unit": "%",
+                    "formula": "YoY change in bs.total_assets / prior bs.total_assets * 100",
+                    "reason": null
+                },
+                "cfo_growth": {
+                    "value": "22112.414966",
+                    "unit": "%",
+                    "formula": "YoY change in cf.net_cash_from_operating_activities / prior cf.net_cash_from_operating_activities * 100",
+                    "reason": null
+                },
+                "receivables_growth": {
+                    "value": "68.442265",
+                    "unit": "%",
+                    "formula": "YoY change in bs.trade_receivables / prior bs.trade_receivables * 100",
+                    "reason": null
+                },
+                "inventory_growth": {
+                    "value": "-36.977716",
+                    "unit": "%",
+                    "formula": "YoY change in bs.inventories / prior bs.inventories * 100",
+                    "reason": null
+                },
+                "basic_eps": {
+                    "value": "365.940000",
+                    "unit": "currency/share",
+                    "formula": "pl.basic_eps or combined EPS",
+                    "reason": null
+                },
+                "diluted_eps": {
+                    "value": "365.940000",
+                    "unit": "currency/share",
+                    "formula": "pl.diluted_eps or combined EPS",
+                    "reason": null
+                },
+                "dividends": {
+                    "value": "2407000.000000",
+                    "unit": "currency",
+                    "formula": "-cf.dividends_paid",
+                    "reason": null
+                },
+                "cash_dividend_payout": {
+                    "value": "6.539162",
+                    "unit": "%",
+                    "formula": "dividends / pl.profit_after_tax * 100",
+                    "reason": null
+                },
+                "reserves_to_share_capital": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "bs.reserves_and_surplus / bs.share_capital * 100",
+                    "reason": "Missing bs.reserves_and_surplus"
+                },
+                "director_remuneration_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.directors_remuneration / revenue * 100",
+                    "reason": "Missing pl.directors_remuneration"
+                },
+                "promoter_loans_to_debt": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": null,
+                    "reason": "Requires separately classified promoter loans"
+                },
+                "cash_retention_proxy": {
+                    "value": "93.460838",
+                    "unit": "%",
+                    "formula": "100 - cash payout or drawings percentage",
+                    "reason": null
+                },
+                "contingent_liabilities_to_tnw": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": null,
+                    "reason": "Requires contingent liability notes"
+                },
+                "related_party_advances_to_tnw": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": null,
+                    "reason": "Requires classified related party advances"
+                },
+                "materials_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.cost_of_materials_consumed / revenue * 100",
+                    "reason": "Missing pl.cost_of_materials_consumed"
+                },
+                "power_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.power_and_fuel / revenue * 100",
+                    "reason": "Missing pl.power_and_fuel"
+                },
+                "wages_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.direct_wages / revenue * 100",
+                    "reason": "Missing pl.direct_wages"
+                },
+                "employee_cost_to_revenue": {
+                    "value": "1.800301",
+                    "unit": "%",
+                    "formula": "pl.employee_benefits_expense / revenue * 100",
+                    "reason": null
+                },
+                "service_cost_to_revenue": {
+                    "value": "60.518695",
+                    "unit": "%",
+                    "formula": "pl.cost_of_services / revenue * 100",
+                    "reason": null
+                },
+                "stock_purchases_to_revenue": {
+                    "value": "1.139689",
+                    "unit": "%",
+                    "formula": "pl.purchases_of_stock_in_trade / revenue * 100",
+                    "reason": null
+                },
+                "contract_receipts_to_revenue": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": "pl.contract_receipts / revenue * 100",
+                    "reason": "Missing pl.contract_receipts"
+                },
+                "contract_cost_to_revenue": {
+                    "value": "32.579081",
+                    "unit": "%",
+                    "formula": "pl.contract_costs / revenue * 100",
+                    "reason": null
+                },
+                "plant_to_assets": {
+                    "value": "0.238624",
+                    "unit": "%",
+                    "formula": "bs.property_plant_equipment / bs.total_assets * 100",
+                    "reason": null
+                },
+                "wip_days": {
+                    "value": null,
+                    "unit": "days",
+                    "formula": null,
+                    "reason": "Requires separate production WIP and production costs"
+                },
+                "raw_material_days": {
+                    "value": null,
+                    "unit": "days",
+                    "formula": null,
+                    "reason": "Requires raw material inventory split"
+                },
+                "inventory_to_assets": {
+                    "value": "0.279132",
+                    "unit": "%",
+                    "formula": "bs.inventories / bs.total_assets * 100",
+                    "reason": null
+                },
+                "project_leverage": {
+                    "value": null,
+                    "unit": "x",
+                    "formula": null,
+                    "reason": "Requires project debt and project equity"
+                },
+                "retention_to_receivables": {
+                    "value": null,
+                    "unit": "%",
+                    "formula": null,
+                    "reason": "Requires retention amounts"
+                }
+            }
+        }
+    ]
+}

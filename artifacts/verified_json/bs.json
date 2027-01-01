@@ -3,6 +3,7 @@
     "entity_type": "COMPANY",
     "reporting_scope": "STANDALONE",
     "currency": "INR",
+    "business_type":"MIXED",
     "source_scale": "LAKHS",
     "unit": "UNITS",
     "periods": [

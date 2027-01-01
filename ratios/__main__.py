@@ -1,15 +1,32 @@
 import json
 from pathlib import Path
-from decimal import Decimal as D
-from .engine import analyze, BUSINESSES
+from decimal import Decimal
+from .engine import analyze
 
-if __name__ == '__main__':
-    import argparse
-    parser = argparse.ArgumentParser(description='Preview verified files without submitting or changing them.')
-    parser.add_argument('folder', type=Path)
-    parser.add_argument('entity')
-    parser.add_argument('business', choices=BUSINESSES)
-    args = parser.parse_args()
-    docs = {key: json.loads((args.folder / f'{key}.json').read_bytes(), parse_float=D)
-            for key in ('bs', 'pl', 'cf')}
-    print(json.dumps(analyze(docs, args.entity, args.business), indent=2))
+ROOT = Path(__file__).resolve().parents[1]
+VERIFIED_DIR = ROOT / "artifacts" / "verified_json"
+
+if __name__ == "__main__":
+
+    # Read verified financial statements
+    docs = {}
+
+    for key in ("bs", "pl", "cf"):
+        path = VERIFIED_DIR / f"{key}.json"
+
+        with open(path, "r", encoding="utf-8") as f:
+            docs[key] = json.load(f, parse_float=Decimal)
+
+    # Calculate ratios
+    entity = docs["bs"]["entity_type"]
+    business = docs["bs"]["business_type"]
+
+    result = analyze(docs, entity, business)
+
+    # Save ratios
+    output_path = VERIFIED_DIR / "ratios.json"
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        json.dump(result, f, indent=4, ensure_ascii=False)
+
+    print(f"Ratios saved to {output_path}")

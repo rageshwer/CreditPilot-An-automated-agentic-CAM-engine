@@ -162,6 +162,8 @@ def verify(kind, statement, dates, table):
         errors.append('Choose a source unit.')
     if None in dates or len(set(dates)) != len(dates):
         errors.append('Enter a distinct reporting date for each column.')
+    if kind == "bs" and not statement.get("business_type"):
+        errors.append("Select the nature of business.")
 
     fields = [key for section in SECTIONS[kind] for key in section.keys]
     for day, column in zip(dates, table.columns):

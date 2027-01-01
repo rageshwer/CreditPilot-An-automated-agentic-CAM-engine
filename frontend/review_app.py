@@ -34,6 +34,20 @@ def review(kind):
         statement["entity_name"] = st.text_input("Entity", statement.get("entity_name") or "", key=kind+"_name")
         left, right = st.columns(2)
         statement["currency"] = left.text_input("Currency", statement.get("currency") or "", key=kind+"_currency").strip().upper() or None
+        if kind == "bs":
+            statement["business_type"] = st.selectbox(
+                "Nature of Business",
+                [
+                    "MANUFACTURING",
+                    "TRADING",
+                    "SERVICES",
+                    "CONSTRUCTION",
+                    "REAL_ESTATE",
+                    "MIXED",
+                    "OTHER",
+                ],
+                index=None,
+            )
         units = list(SCALES)
         unit = statement.get("unit")
         statement["unit"] = right.selectbox("Source unit", units,
