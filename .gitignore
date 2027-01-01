@@ -1,0 +1,7 @@
+.venv/
+.cam/
+.env
+__pycache__
+extras/
+
+# Streamlit agent skills`
