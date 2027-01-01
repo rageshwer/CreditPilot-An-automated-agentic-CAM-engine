@@ -9,7 +9,7 @@ st.title("PDFs Uploader")
 
 ROOT = Path(__file__).resolve().parent.parent
 # Define and create the save directory
-save_dir = Path(ROOT / "data")
+save_dir = Path(ROOT / "artifacts"/"data")
 save_dir.mkdir(parents=True, exist_ok=True)
 #===================================================================================================
 # File uploader for Balance Sheet PDF

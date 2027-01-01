@@ -30,6 +30,9 @@ def make_strict_json_schema(schema: dict) -> dict:
     
     if isinstance(schema, dict):
         if "properties" in schema and isinstance(schema["properties"], dict):
+            # Only the local review form needs the accounting parent.
+            for prop in schema["properties"].values():
+                prop.pop("parent", None)
             schema["additionalProperties"] = False
             schema["required"] = list(schema["properties"].keys())
         elif schema.get("type") == "object":
