@@ -48,16 +48,15 @@ def make_strict_json_schema(schema: dict) -> dict:
 
 def call_llm(mkd, sys_prompt, schema):
     '''
-    This method shuffles the above 3 model names and then goes in a loop trying each model and returning the 
+    This method goes in a loop trying each model and returning the 
     required output. Report the reason each model failed if all attempts fail.
     '''
-    models = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'qwen/qwen3.8-27b']
-    models_try = random.sample(models, len(models))
+    models = ['qwen/qwen3.8-27b','openai/gpt-oss-120b']
     strict_schema = make_strict_json_schema(schema.model_json_schema())
     schema_name = schema.__name__.lower()
 
     failures = []
-    for model in models_try:
+    for model in models:
         try:
             print(f'Trying model {model}..')
             response = client.chat.completions.create(
